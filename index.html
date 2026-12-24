@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akshat Shah, senior backend engineer</title>
+<meta name="description" content="Akshat Shah builds backends, APIs and AI products in Python. Try small demos of his projects.">
+<meta name="theme-color" content="#bfe0f5">
+<meta property="og:title" content="Akshat Shah, senior backend engineer">
+<meta property="og:description" content="I build backends, APIs and AI products. Take a drive through my work.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://akshatshah.in/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141a3c'/%3E%3Cpath d='M3 20c0-3 2-4 5-4.500l4-4.500h8l5 4.500c3 .5 4 2 4 4.500z' fill='%23ff5a36'/%3E%3Ccircle cx='10' cy='21' r='3' fill='%23fff'/%3E%3Ccircle cx='23' cy='21' r='3' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..600&display=swap" rel="stylesheet">
+<style>
+@property --f{syntax:"<number>";inherits:true;initial-value:0}
+@property --s1{syntax:"<color>";inherits:true;initial-value:#bfe0f5}
+@property --s2{syntax:"<color>";inherits:true;initial-value:#eef6ee}
+:root{--ink:#141a3c;--soft:#545b78;--line:#141a3c24;--red:#c93413;--night:#10163a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 1.0625rem/1.6 "Schibsted Grotesk",system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+ul{list-style:none;padding:0}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.wrap{width:min(100% - 2.5rem,1200px);margin-inline:auto}
+h1,h2{font-weight:700;letter-spacing:-.035em;line-height:1;text-wrap:balance}
+h2{font-size:clamp(2.1rem,5vw,3.75rem)}
+h3{font-size:1.375rem;font-weight:700;letter-spacing:-.015em;line-height:1.25}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:#fff;color:var(--ink);padding:.6rem 1rem;z-index:20}
+
+/* ---------- Hero: my work as a road, one stop per kind ---------- */
+.hero{--f:0;--cw:clamp(118px,15vw,196px);--car:#ff5a36;
+  --s1:#bfe0f5;--s2:#eef6ee;--h1:#b4d8bd;--h2:#82ba92;--h3:#4f9670;--road:#38415a;--text:#141a3c;--glow:0;
+  position:relative;min-height:max(100svh,640px);display:flex;flex-direction:column;overflow:hidden;color:var(--text);
+  background:linear-gradient(var(--s1),var(--s2) 72%);transition:--f 1.1s cubic-bezier(.45,.05,.25,1),--s1 .8s,--s2 .8s,color .35s}
+.hero[data-sky=dusk]{--s1:#ffe0bd;--s2:#ffb48f;--h1:#e79a7d;--h2:#b86b6f;--h3:#744563;--road:#40304c;--text:#2a1636}
+.hero[data-sky=night]{--s1:#10163a;--s2:#333a80;--h1:#2a3268;--h2:#1d2450;--h3:#141a3c;--road:#0a0d22;--text:#fff;--glow:1}
+.top{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0;font-weight:600}
+.top a{text-decoration:none;padding:.5rem 0}.top>a{font-size:1.3rem;font-weight:750;letter-spacing:-.02em}.top a:hover{text-decoration:underline}
+.top nav{display:flex;gap:clamp(1rem,3vw,2.25rem)}
+.pitch{position:relative;z-index:3;display:grid;grid-template-columns:1fr 360px;gap:2rem clamp(2rem,6vw,6rem);align-items:start;padding-top:clamp(1.5rem,5vh,4rem)}
+h1{font-size:clamp(2.75rem,7vw,5.75rem);letter-spacing:-.045em;line-height:.95}
+.lede{font-size:clamp(1.1rem,1.6vw,1.3rem);line-height:1.5;margin-top:1.5rem;max-width:33em;text-wrap:pretty}
+.stop{background:#fff;color:var(--ink);border-radius:12px;padding:1.5rem;box-shadow:0 24px 50px -28px #0a0d2299;display:flex;flex-direction:column;min-height:260px}
+.stop h2{font-size:1.75rem;letter-spacing:-.03em;line-height:1.1}
+.stop p{margin-top:.7rem;line-height:1.5}
+.stop .with{color:var(--soft);font-size:.975rem}
+.stop .row{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:auto;padding-top:1.1rem}
+.stop .row a{font-weight:650}
+.next{border:0;background:var(--red);color:#fff;font-weight:650;border-radius:8px;padding:.7rem 1.1rem}
+.next:hover{background:var(--ink)}
+.quote{background:#fff;color:var(--ink)}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border:0;padding:0;margin-bottom:1.1rem}
+.pick legend{font-size:.9375rem;color:var(--soft);margin-bottom:.45rem;padding:0}
+.pick label{position:relative;text-align:center;cursor:pointer}
+.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.pick span{display:block;padding:.5rem .2rem;font-size:.9375rem;font-weight:600;border-radius:7px;background:#eef0f6}
+.pick input:checked+span{background:var(--ink);color:#fff}
+.pick input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.pay{font-size:3rem;font-weight:750;letter-spacing:-.045em;line-height:1}
+.pay small{font-size:1rem;font-weight:500;letter-spacing:0;color:var(--soft)}
+.split{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:1rem 0 .7rem;background:var(--ink)}
+.split i{margin-left:auto;background:#ff5a36;width:10%;border-left:2px solid #fff}
+.quote .slider{margin:.9rem 0 .2rem}
+.quote .slider::-webkit-slider-runnable-track{background:#c9cee0}.quote .slider::-moz-range-track{background:#c9cee0}
+.quote .slider::-webkit-slider-thumb{background:var(--red)}.quote .slider::-moz-range-thumb{background:var(--red)}
+.quote dl{display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem}
+.quote dt{color:var(--soft)}.quote dd{font-weight:600;text-align:right}
+.quote .fine{margin-top:.8rem;font-size:.875rem;line-height:1.4;color:var(--soft)}
+
+.scene{position:relative;flex:1;min-height:215px;margin-top:1rem}
+.scene svg.hills{position:absolute;left:0;bottom:84px;width:125%;height:calc(100% - 84px);max-height:330px;display:block}
+.hills path{transition:fill .8s}
+.hills .a{fill:var(--h1);transform:translateX(calc(var(--f)*-3%))}
+.hills .b{fill:var(--h2);transform:translateX(calc(var(--f)*-8%))}
+.hills .c{fill:var(--h3);transform:translateX(calc(var(--f)*-15%))}
+.sun{position:absolute;width:96px;height:96px;border-radius:50%;background:#fff4c9;left:calc(56% + var(--f)*13%);bottom:calc(169px + min(100% - 84px,330px)*.6 - var(--f)*170px);box-shadow:0 0 70px 24px #fff4c980;transition:background .8s}
+[data-sky=dusk] .sun{background:#ff6b45;box-shadow:0 0 80px 30px #ff8b5c70}
+[data-sky=night] .sun{opacity:0}
+.stars{position:absolute;inset:0 0 40% 0;opacity:var(--glow);transition:opacity .8s;z-index:0;
+  background:radial-gradient(1.5px 1.5px at 12% 22%,#fff,#0000),radial-gradient(1px 1px at 23% 61%,#fff,#0000),radial-gradient(1.5px 1.5px at 37% 12%,#fff,#0000),radial-gradient(1px 1px at 46% 44%,#fff,#0000),radial-gradient(2px 2px at 58% 73%,#fff,#0000),radial-gradient(1px 1px at 66% 9%,#fff,#0000),radial-gradient(1.5px 1.5px at 79% 82%,#fff,#0000),radial-gradient(1px 1px at 88% 30%,#fff,#0000),radial-gradient(1.5px 1.5px at 95% 58%,#fff,#0000),radial-gradient(1px 1px at 5% 80%,#fff,#0000)}
+.road{position:absolute;left:0;right:0;bottom:0;height:86px;background:var(--road);transition:background .8s}
+.road::after{content:"";position:absolute;left:0;right:0;top:34px;height:3px;background:repeating-linear-gradient(90deg,#ffffffb0 0 34px,#0000 34px 68px);background-position-x:calc(var(--f)*-680px)}
+.lane{position:absolute;left:50%;transform:translateX(-50%);bottom:52px;height:calc(var(--cw)*.44)}
+.car{position:absolute;bottom:0;left:calc((100% - var(--cw))*var(--f));width:var(--cw);pointer-events:none;display:block;overflow:visible}
+.paint{fill:var(--car);transition:fill .4s}
+.wheel{transform-box:fill-box;transform-origin:center;transform:rotate(calc(var(--f)*2600deg))}
+.beam{opacity:var(--glow);transition:opacity .6s}
+.lane input{-webkit-appearance:none;appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;background:none;cursor:grab;touch-action:pan-y;outline-offset:8px}
+.lane input:active{cursor:grabbing}
+.lane input::-webkit-slider-thumb{-webkit-appearance:none;width:var(--cw);height:calc(var(--cw)*.44);background:transparent;border:0}
+.lane input::-moz-range-thumb{width:var(--cw);height:calc(var(--cw)*.44);background:transparent;border:0}
+.marks{position:absolute;left:50%;transform:translateX(-50%);bottom:9px;height:24px;color:#fff;font-size:.9375rem;font-weight:600}
+.marks button{position:absolute;transform:translateX(-50%);white-space:nowrap;background:none;border:0;padding:.1rem .3rem;font-weight:600;opacity:.85}
+.marks button:hover,.marks button[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:2px}
+
+/* ---------- Work: each project is something to try ---------- */
+.intro{padding:clamp(4rem,9vw,7.5rem) 0;display:grid;grid-template-columns:7fr 5fr;gap:1.5rem clamp(2rem,6vw,6rem);align-items:end}
+.intro p{font-size:1.1875rem;text-wrap:pretty}
+.stage{padding:clamp(3.5rem,8vw,6.5rem) 0}
+.stage .wrap{display:grid;grid-template-columns:5fr 7fr;gap:2.5rem clamp(2rem,6vw,5.5rem);align-items:center}
+.stage.flip .copy{order:2}.stage.flip .wrap{grid-template-columns:7fr 5fr}
+.copy p{margin-top:1.1rem;max-width:32em;font-size:1.125rem;text-wrap:pretty}
+.copy .meta{font-size:1rem;opacity:.86}
+.demo{border-radius:14px;padding:clamp(1.15rem,2.6vw,2rem);min-width:0}
+.hint{font-size:.9375rem;line-height:1.45;margin-top:1rem}
+
+.lend{background:#c93413;color:#fff}
+.fair{background:#2440d6;color:#fff}
+.fair .demo{background:#1730b4}
+.grp{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}
+.grp b{font-size:1.5rem;letter-spacing:-.02em}
+.dots{display:block;width:100%;height:auto;margin:.2rem 0 1.1rem;overflow:visible}
+.dots circle{fill:#fff;transition:fill .2s,stroke .2s}
+.dots circle.no{fill:#1730b4;stroke:#8fa0f5;stroke-width:1.6}
+.dots line{stroke:#ffd447;stroke-width:3}
+.cut{display:block;font-weight:600}
+.cut output{color:#ffd447}
+.slider{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:none;cursor:pointer;margin:.15rem 0 1rem}
+.slider::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:#8fa0f5}
+.slider::-moz-range-track{height:4px;border-radius:2px;background:#8fa0f5}
+.slider::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-12px;border-radius:50%;background:#ffd447;border:0}
+.slider::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#ffd447;border:0}
+.ratio{border-top:1px solid #ffffff40;padding-top:1rem;display:grid;grid-template-columns:auto 1fr;gap:0 1.25rem;align-items:center}
+.ratio strong{font-size:2.75rem;line-height:1;letter-spacing:-.04em}
+.ratio p{line-height:1.4;min-height:2.8em}
+
+.copilot{background:#0d5847;color:#fff}
+.copilot .demo{background:#fff;color:var(--ink);display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.paper p,.ship pre{line-height:1.5}
+.paper{font-size:.975rem}
+.paper p{padding:.16rem .4rem;margin-left:-.4rem;border-radius:4px;transition:background .25s}
+.paper p.on{background:#ffe27a}
+.paper h4{font-size:1.0625rem;margin-bottom:.5rem}
+.asks{display:grid;gap:.45rem;margin-bottom:1.1rem}
+.asks button{text-align:left;border:1.5px solid var(--line);background:none;border-radius:8px;padding:.6rem .8rem;font-weight:600;line-height:1.3}
+.asks button:hover{border-color:var(--ink)}
+.asks button[aria-pressed=true]{background:#0d5847;border-color:#0d5847;color:#fff}
+.answer{min-height:8.5em}
+.answer small{display:block;margin-top:.5rem;font-size:.9375rem;color:var(--soft)}
+
+.ship{background:#ffbf3f}
+.ship .demo{background:#fff}
+.ship pre{font:500 .9rem/1.75 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;background:#fff6e0;border-radius:8px;padding:1rem 1.1rem;color:#4b4a5c}
+.ship mark{background:none;color:inherit;border-radius:3px;padding:.12em .15em;box-shadow:inset 0 -2px #e2a21d;transition:background .2s}
+.ship mark.on{background:var(--ink);color:#fff;box-shadow:none}
+.fields{margin-top:.75rem}
+.fields button{display:grid;grid-template-columns:8.5rem 1fr;gap:.75rem;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:.6rem .3rem}
+.fields button:hover,.fields button[aria-pressed=true]{background:#fff0c9}
+.fields span{color:var(--soft)}.fields b{font-weight:650}
+
+.bot{background:#e8ecf8}
+.bot .demo{background:#fff;max-width:480px;justify-self:center;width:100%}
+.log{height:270px;overflow:auto;display:flex;flex-direction:column;gap:.55rem;padding-right:.25rem}
+.msg{max-width:84%;padding:.6rem .85rem;border-radius:12px;line-height:1.4;animation:pop .28s ease-out}
+.msg.in{background:#e8ecf8;border-bottom-left-radius:3px;align-self:flex-start}
+.msg.out{background:#146c4f;color:#fff;border-bottom-right-radius:3px;align-self:flex-end}
+.msg.sys{align-self:center;max-width:100%;font-size:.9rem;color:var(--soft);padding:.1rem}
+@keyframes pop{from{transform:translateY(8px);opacity:0}}
+.says{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line)}
+.says button{border:1.5px solid #146c4f;color:#146c4f;background:none;border-radius:20px;padding:.45rem .9rem;font-weight:600}
+.says button:hover{background:#146c4f;color:#fff}
+.says button:disabled{opacity:.45;cursor:default;background:none;color:#146c4f}
+
+/* ---------- Experience ---------- */
+.plain{padding:clamp(4rem,9vw,7.5rem) 0}
+.job{display:grid;grid-template-columns:5fr 7fr;gap:1rem clamp(2rem,6vw,5.5rem);padding:2.5rem 0;border-top:1px solid var(--line)}
+.job:first-of-type{margin-top:3rem}
+.job .bar{height:12px;border-radius:6px;background:var(--c);width:calc(var(--m)/30*100%);max-width:100%;margin:1rem 0 .5rem}
+.job li{padding:.35rem 0;max-width:40em}
+.job .when{color:var(--soft)}
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem clamp(2rem,5vw,4rem);margin-top:3rem}
+.more h3{margin-bottom:.75rem}
+.more li{padding:.4rem 0}
+.more small{display:block;font-size:.95rem;color:var(--soft);line-height:1.4}
+
+/* ---------- Contact: the same drive, at night ---------- */
+.end{position:relative;background:linear-gradient(#10163a,#2a3072);color:#fff;overflow:hidden;padding:clamp(4.5rem,10vw,8rem) 0 210px}
+.end .stars{opacity:1}
+.end .wrap{position:relative;z-index:2}
+.end p{font-size:1.1875rem;max-width:30em;margin:1.25rem 0 1.75rem}
+.mail{font-size:clamp(1.375rem,4.8vw,3.25rem);font-weight:700;letter-spacing:-.03em}
+.links{display:flex;flex-wrap:wrap;gap:.6rem 2rem;margin-top:2rem;font-weight:600}
+.end .road{background:#0a0d22}
+.end .car{--car:#ff5a36;left:max(1.25rem,calc(50% - 600px));bottom:52px;width:clamp(118px,15vw,196px)}
+.end{--f:0;--glow:1}
+
+@media (max-width:900px){
+  .pitch,.intro,.stage .wrap,.stage.flip .wrap,.job{grid-template-columns:1fr}
+  .stage.flip .copy{order:0}
+  .top .opt{display:none}
+  .stop{min-height:0;padding:1.2rem}
+  .scene{min-height:235px}
+  .scene svg.hills{height:170px;width:210%}
+  .sun{width:64px;height:64px;bottom:calc(200px - var(--f)*70px)}
+  .more{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .copilot .demo{grid-template-columns:1fr}
+  .fields button{grid-template-columns:6.8rem 1fr}
+  h1{font-size:2.6rem}
+  .top{padding:.75rem 0}
+  .pitch{padding-top:.75rem;gap:1.25rem}
+  .lede{margin-top:1rem;font-size:1.0625rem}
+  .stop{min-height:264px}
+  .stop h2{font-size:1.45rem}
+  .stop p{margin-top:.5rem;line-height:1.4}
+  .marks button{font-size:0;width:44px;height:44px;bottom:-12px;padding:0}
+  .marks button::before{content:"";display:block;width:12px;height:12px;border-radius:50%;background:#fff;margin:auto}
+  .marks button[aria-current]::before{background:#ff5a36;outline:3px solid #fff}
+  .scene{min-height:200px;margin-top:0}
+  .scene svg.hills{height:130px}
+  .log{height:235px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to my work</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="beam" x1="0" x2="1"><stop offset="0" stop-color="#fff2b8" stop-opacity=".75"/><stop offset="1" stop-color="#fff2b8" stop-opacity="0"/></linearGradient>
+    <symbol id="car" viewBox="0 0 160 70" overflow="visible">
+      <path class="beam" d="M151 38 L330 18 L330 74 L151 45Z" fill="url(#beam)"/>
+      <ellipse cx="80" cy="66" rx="74" ry="4" fill="#000" opacity=".22"/>
+      <path class="paint" d="M5 51C3 41 7 36 17 33L42 28C53 14 63 9 83 9c21 0 32 6 44 19l17 4c9 2 12 8 11 18l-5 5H10Z"/>
+      <path d="M50 28C58 18 66 14.500 79 14.500V28Z M84 14.500c15 0 23 4 33 13.500H84Z" fill="#dff1fb"/>
+      <path d="M81.500 30v21M88 34h7M55 34h7" stroke="#000" stroke-opacity=".28" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+      <path d="M146 36c5 0 8 3 8.500 7H147Z" fill="#fff6cf"/><path d="M5.500 40H12v6H4.800Z" fill="#8f1d0a"/>
+      <g class="wheel"><circle cx="37" cy="53" r="13" fill="#15182b"/><circle cx="37" cy="53" r="6.500" fill="#d5d9e6"/><path d="M37 47v12M31 53h12" stroke="#15182b" stroke-width="2"/></g>
+      <g class="wheel"><circle cx="122" cy="53" r="13" fill="#15182b"/><circle cx="122" cy="53" r="6.500" fill="#d5d9e6"/><path d="M122 47v12M116 53h12" stroke="#15182b" stroke-width="2"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="hero" id="hero" data-sky="day">
+  <div class="stars" aria-hidden="true"></div>
+  <div class="wrap top">
+    <a href="#hero">Akshat Shah</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a class="opt" href="#experience">Experience</a>
+      <a class="opt" href="#contact">Contact</a>
+      <a href="resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    </nav>
+  </div>
+  <div class="wrap pitch">
+    <div>
+      <h1>I build backends, APIs and AI products</h1>
+      <p class="lede">I’m Akshat, a senior software engineer with <span id="exp">experience going back to 2021</span>. Drive along the road to see what I make.</p>
+    </div>
+    <div class="stop">
+      <div id="stop" aria-live="polite"></div>
+      <div class="row"><a id="see" href="#work"></a><button class="next" id="next" type="button">Next stop</button></div>
+    </div>
+  </div>
+  <div class="scene">
+    <div class="sun" aria-hidden="true"></div>
+    <svg class="hills" viewBox="0 0 1600 330" preserveAspectRatio="none" aria-hidden="true">
+      <path class="a" d="M0 150C130 70 250 90 380 140S640 60 800 90s250 90 420 30 250-60 700 20V330H0Z"/>
+      <path class="b" d="M0 220C160 150 300 160 460 205s280-60 460-45 260 80 420 40 300-40 560 10V330H0Z"/>
+      <path class="c" d="M0 280C200 225 340 235 540 268s340-45 520-25 300 45 480 10 200-10 400 10V330H0Z"/>
+    </svg>
+    <div class="road" aria-hidden="true"></div>
+        <div class="lane wrap">
+      <svg class="car" viewBox="0 0 160 70" aria-hidden="true"><use href="#car"/></svg>
+      <input id="drive" type="range" min="0" max="5" step="1" value="0" aria-label="Drive to a kind of work">
+    </div>
+    <div class="marks wrap" id="marks"></div>
+  </div>
+</header>
+
+<main>
+<div class="wrap intro" id="work">
+  <h2>Now try some of it</h2>
+  <p>Five projects from my work and my own time, each with a small demo you can play with. The data is made up. The ideas are real.</p>
+</div>
+
+<section class="stage copilot flip" id="copilot">
+  <div class="wrap">
+    <div class="copy">
+      <h2>AI Credit Copilot</h2>
+      <p>Ask about a credit report and get an answer that points to the lines it came from. The model runs on your own computer, so the report never leaves it.</p>
+      <p class="meta">Personal project. FastAPI, LangChain, FAISS and Llama 3.</p>
+      <p><a href="https://github.com/akki5899/ai-credit-copilot">See the code on GitHub</a></p>
+    </div>
+    <div>
+      <div class="demo">
+        <div class="paper" id="paper"><h4>Credit Risk Report</h4></div>
+        <div>
+          <div class="asks" id="asks"></div>
+          <div class="answer" id="answer" aria-live="polite"></div>
+        </div>
+      </div>
+      <p class="hint">Uses the project’s own sample report, with answers saved in advance.</p>
+    </div>
+  </div>
+</section>
+
+<section class="stage ship" id="shipment">
+  <div class="wrap">
+    <div class="copy">
+      <h2>Shipment Intelligence</h2>
+      <p>Logistics documents arrive as messy text. This platform read them, pulled out what mattered, summarized them and made them searchable.</p>
+      <p>Pick a field to see where it came from.</p>
+      <p class="meta">Fero.ai. Django, NLP and Elasticsearch.</p>
+    </div>
+    <div class="demo">
+<pre id="raw">Pls note cargo ex <mark data-k="0">Mundra</mark> to <mark data-k="1">Rotterdam</mark>, 2 x 40ft,
+abt <mark data-k="2">18,400 kgs</mark> cotton yarn. Vsl sails <mark data-k="3">14 March</mark>.
+Consignee <mark data-k="4">Van Dijk Textiles</mark>. Kindly arrange docs.</pre>
+      <div class="fields" id="fields"></div>
+      <p class="hint">An invented message, to show the idea.</p>
+    </div>
+  </div>
+</section>
+
+<section class="stage bot flip" id="iva">
+  <div class="wrap">
+    <div class="copy">
+      <h2>Century IVA</h2>
+      <p>A virtual assistant that answered customer questions on WhatsApp and webchat. It worked out what someone wanted, then replied. I built 5+ assistants like this at Fero.ai.</p>
+      <p>Tap a message to send it.</p>
+      <p class="meta">Fero.ai. Django Rest Framework, Dialogflow and Rasa.</p>
+    </div>
+    <div class="demo">
+      <div class="log" id="log" role="log" tabindex="0" aria-label="Chat"></div>
+      <div class="says" id="says"></div>
+      <p class="hint">A short scripted sample.</p>
+    </div>
+  </div>
+</section>
+
+<section class="stage lend" id="lendsmart">
+  <div class="wrap">
+    <div class="copy">
+      <h2>LendSmart Auto</h2>
+      <p>Prices vehicle loans for US credit unions. I built the API and now own the product end to end. It’s live with 2 clients.</p>
+      <p>Make the loan longer. The payment drops, but the interest climbs.</p>
+      <p class="meta">Scienaptic AI</p>
+    </div>
+    <div class="demo quote">
+      <fieldset class="pick" id="pick"><legend>How old is the car?</legend>
+        <label><input type="radio" name="car" value="0"><span>New</span></label>
+        <label><input type="radio" name="car" value="1" checked><span>3 years</span></label>
+        <label><input type="radio" name="car" value="2"><span>8 years</span></label>
+      </fieldset>
+      <div class="pay"><span id="pay">$0</span> <small>a month</small></div>
+      <input class="slider" id="months" type="range" min="12" max="84" step="1" value="48" aria-label="Loan length in months">
+      <dl>
+        <dt>Length</dt><dd id="term"></dd>
+        <dt>Loan</dt><dd id="amt"></dd>
+        <dt>Rate</dt><dd id="rate"></dd>
+        <dt>Interest paid</dt><dd id="int"></dd>
+      </dl>
+      <div class="split" aria-hidden="true"><i id="share"></i></div>
+      <p class="hint">Example rates, not Scienaptic’s pricing.</p>
+    </div>
+  </div>
+</section>
+
+<section class="stage fair flip" id="fair">
+  <div class="wrap">
+    <div class="copy">
+      <h2>Fair Lending</h2>
+      <p>One rule for everyone can still turn away one group far more often. I designed and built the logic and API that help lenders spot that kind of bias in their decisions.</p>
+      <p>Move the cut-off and compare the two groups.</p>
+      <p class="meta">Scienaptic AI</p>
+    </div>
+    <div class="demo">
+      <div class="grp"><span>Group A approved</span><b id="ra"></b></div>
+      <svg class="dots" id="da" viewBox="0 0 600 100" aria-hidden="true"></svg>
+      <div class="grp"><span>Group B approved</span><b id="rb"></b></div>
+      <svg class="dots" id="db" viewBox="0 0 600 100" aria-hidden="true"></svg>
+      <label class="cut" for="cut">Approve credit scores from <output id="cutv" for="cut"></output></label>
+      <input class="slider" id="cut" type="range" min="520" max="700" step="20" value="640">
+      <div class="ratio" aria-live="polite"><strong id="air"></strong><p id="airt"></p></div>
+      <p class="hint">Made-up applicants. This shows the general idea, not Scienaptic’s method.</p>
+    </div>
+  </div>
+</section>
+
+<section class="plain" id="experience">
+  <div class="wrap">
+    <h2>Where I’ve worked</h2>
+
+    <article class="job" style="--c:#ff5a36">
+      <div>
+        <h3>Scienaptic AI</h3>
+        <p>Senior Software Engineer</p>
+        <div class="bar" data-from="2024-08"></div>
+        <p class="when">Aug 2024 to now, <span class="n"></span></p>
+      </div>
+      <ul>
+        <li>Built the LendSmart Auto API and now own the product end to end.</li>
+        <li>Designed and built the fair lending logic and API.</li>
+        <li>Contribute to credit decisioning rollouts for 7+ credit unions and other financial institutions.</li>
+        <li>Support go-lives, tracing API and data problems through the logs.</li>
+      </ul>
+    </article>
+
+    <article class="job" style="--c:#2440d6">
+      <div>
+        <h3>4CRisk.ai</h3>
+        <p>Senior Software Engineer</p>
+        <div class="bar" data-from="2023-08" data-to="2024-07"></div>
+        <p class="when">Aug 2023 to Aug 2024, <span class="n"></span>. Acquired by CUBE in 2026.</p>
+      </div>
+      <ul>
+        <li>Led version 2 of the backend API, making it faster with async views and better database queries. Named Star Performer for it.</li>
+        <li>Worked with DevOps on deployment pipelines, automated tests and staging.</li>
+        <li>Mentored 3 junior engineers.</li>
+      </ul>
+    </article>
+
+    <article class="job" style="--c:#0d5847">
+      <div>
+        <h3>Fero.ai</h3>
+        <p>Software Engineer</p>
+        <div class="bar" data-from="2021-02" data-to="2023-07"></div>
+        <p class="when">Feb 2021 to Jul 2023, <span class="n"></span></p>
+      </div>
+      <ul>
+        <li>Built, deployed and monitored an engine that predicts freight rates, using Scikit-learn.</li>
+        <li>Built 5+ virtual assistants and expanded the Shipment Intelligence platform.</li>
+        <li>Connected CRM systems, and used Celery and Redis in Django services.</li>
+      </ul>
+    </article>
+
+    <div class="more">
+      <div>
+        <h3>I work with</h3>
+        <ul>
+          <li>Python, Django, Django Rest Framework, FastAPI, Celery</li>
+          <li>PostgreSQL, MySQL, MongoDB, Redis, Elasticsearch</li>
+          <li>Scikit-learn, LangChain, FAISS, Dialogflow, Rasa</li>
+          <li>Docker, CI/CD, Git, AWS S3</li>
+        </ul>
+      </div>
+      <div>
+        <h3>I studied</h3>
+        <ul>
+          <li>Master of Computer Science<small>Gujarat University, 2019 to 2021</small></li>
+          <li>Bachelor of Computer Science<small>KSSBM, Gujarat University, 2016 to 2019</small></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Along the way</h3>
+        <ul>
+          <li>2nd place, internal hackathon<small>Scienaptic AI</small></li>
+          <li>Neural Networks and Deep Learning<small>deeplearning.ai, 2020</small></li>
+          <li>Python Django<small>Udemy, 2022</small></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="end" id="contact">
+  <div class="stars" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2>Where are you headed?</h2>
+    <p>If you’re hiring or building something, tell me about it. Email is the best way to reach me.</p>
+    <a class="mail" href="mailto:akshat199shah@gmail.com">akshat199shah@gmail.com</a>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/akshat-shah-087518186/">LinkedIn</a>
+      <a href="https://github.com/akki5899">GitHub</a>
+      <a href="resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+    </div>
+  </div>
+  <div class="road" aria-hidden="true"></div>
+  <svg class="car" viewBox="0 0 160 70" aria-hidden="true"><use href="#car"/></svg>
+</footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const usd = n => '$' + Math.round(n).toLocaleString('en-US');
+
+/* ---------- Dates: these update themselves ---------- */
+function months(from, to) {
+  const [fy, fm] = from.split('-').map(Number), now = new Date();
+  const [ty, tm] = to ? to.split('-').map(Number) : [now.getFullYear(), now.getMonth() + 1];
+  return (ty - fy) * 12 + tm - fm + (to ? 1 : 0); // the current month isn't over, so it isn't counted yet
+}
+const span = n => [[Math.floor(n / 12), 'year'], [n % 12, 'month']]
+  .filter(([v]) => v).map(([v, u]) => `${v} ${u}${v > 1 ? 's' : ''}`).join(' and ');
+$('#exp').textContent = span(months('2021-02')) + ' of experience';
+document.querySelectorAll('.bar').forEach(b => {
+  const n = months(b.dataset.from, b.dataset.to);
+  b.style.setProperty('--m', n);
+  b.parentElement.querySelector('.n').textContent = span(n);
+});
+
+/* ---------- The road: edit this list to change the stops ---------- */
+const STOPS = [
+  { name: 'Backends', title: 'Backends and APIs', text: 'I led version 2 of the API at 4CRisk.ai and mentored 3 engineers there.', using: 'Django, FastAPI, PostgreSQL, Redis', link: ['My experience', '#experience'] },
+  { name: 'AI apps', title: 'AI apps', text: 'I built an assistant that answers questions about credit documents and shows where each answer came from.', using: 'LangChain, FAISS, Llama 3', link: ['Try the demo', '#copilot'] },
+  { name: 'Data', title: 'Data and search', text: 'I turned messy shipping documents into clean, searchable records.', using: 'Django, NLP, Elasticsearch', link: ['Try the demo', '#shipment'] },
+  { name: 'Chatbots', title: 'Chatbots', text: 'I built 5+ virtual assistants, including one that answers customers on WhatsApp.', using: 'Dialogflow, Rasa, Django Rest Framework', link: ['Try the demo', '#iva'] },
+  { name: 'Machine learning', title: 'Machine learning', text: 'I built an engine that predicts freight rates, then deployed and monitored it.', using: 'Scikit-learn, Python', link: ['My experience', '#experience'] },
+  { name: 'Fintech', title: 'Fintech', text: 'I build APIs that price vehicle loans and check lending decisions for bias. This is my current job.', using: 'Python, FastAPI, JSON APIs', link: ['Try the demos', '#lendsmart'] },
+];
+const hero = $('#hero'), drive = $('#drive'), end = STOPS.length - 1;
+STOPS.forEach((s, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.textContent = s.name; b.onclick = () => go(i);
+  b.style.left = `calc(var(--cw)/2 + (100% - var(--cw))*${i / end})`;
+  $('#marks').append(b);
+});
+function go(i) {
+  const s = STOPS[i];
+  drive.value = i;
+  drive.setAttribute('aria-valuetext', s.title);
+  hero.style.setProperty('--f', i / end);
+  hero.dataset.sky = i < 2 ? 'day' : i < 4 ? 'dusk' : 'night';
+  $('#stop').innerHTML = `<h2>${s.title}</h2><p>${s.text}</p><p class="with">${s.using}</p>`;
+  $('#see').textContent = s.link[0]; $('#see').href = s.link[1];
+  $('#next').textContent = i === end ? 'Start again' : 'Next stop';
+  $('#marks').querySelectorAll('button').forEach((b, k) => k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+}
+drive.addEventListener('input', () => go(+drive.value));
+$('#next').onclick = () => go(+drive.value === end ? 0 : +drive.value + 1);
+go(0);
+
+/* ---------- LendSmart demo ---------- */
+const CARS = [{ amt: 36000, base: 5.6 }, { amt: 22000, base: 6.9 }, { amt: 9500, base: 9.4 }];
+function quote() {
+  const c = CARS[document.querySelector('#pick input:checked').value], term = +$('#months').value;
+  const apr = c.base + (term - 12) * .025, r = apr / 1200;
+  const pay = c.amt * r / (1 - (1 + r) ** -term), total = pay * term, interest = total - c.amt;
+  $('#pay').textContent = usd(pay);
+  $('#amt').textContent = usd(c.amt);
+  $('#term').textContent = term + ' months';
+  $('#rate').textContent = apr.toFixed(1) + '%';
+  $('#int').textContent = usd(interest);
+  $('#share').style.width = interest / total * 100 + '%';
+  $('#months').setAttribute('aria-valuetext', `${term} months, ${usd(pay)} a month`);
+}
+$('#months').addEventListener('input', quote);
+$('#pick').addEventListener('change', quote);
+quote();
+
+/* ---------- Fair lending ---------- */
+// Applicants per 20-point score band, from 500 up. 40 in each group.
+const GROUPS = { a: [0,0,1,1,2,3,4,5,6,6,5,3,2,1,1], b: [1,1,2,3,4,5,6,5,5,3,2,1,1,1,0] };
+const NS = 'http://www.w3.org/2000/svg';
+for (const g in GROUPS) {
+  const svg = $('#d' + g);
+  GROUPS[g].forEach((n, band) => {
+    for (let i = 0; i < n; i++) {
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', band * 40 + 20); c.setAttribute('cy', 90 - i * 15.5); c.setAttribute('r', 6.4);
+      c.dataset.score = 500 + band * 20; svg.append(c);
+    }
+  });
+  svg.append(document.createElementNS(NS, 'line'));
+}
+function fairness() {
+  const cut = +$('#cut').value, rate = {};
+  for (const g in GROUPS) {
+    const svg = $('#d' + g), dots = [...svg.querySelectorAll('circle')], x = (cut - 500) * 2, l = svg.querySelector('line');
+    dots.forEach(d => d.classList.toggle('no', +d.dataset.score < cut));
+    l.setAttribute('x1', x); l.setAttribute('x2', x); l.setAttribute('y1', -4); l.setAttribute('y2', 100);
+    rate[g] = dots.filter(d => +d.dataset.score >= cut).length / dots.length;
+    $('#r' + g).textContent = Math.round(rate[g] * 100) + '%';
+  }
+  const air = rate.b / rate.a;
+  $('#cutv').textContent = cut;
+  $('#air').textContent = air.toFixed(2);
+  $('#airt').textContent = air < .8
+    ? 'Group B is approved much less often. Below 0.80 is a common warning sign.'
+    : 'The groups are close enough to pass the common 0.80 check.';
+}
+$('#cut').addEventListener('input', fairness); fairness();
+
+/* ---------- Copilot (text from the project's sample report) ---------- */
+const REPORT = ['Applicant Name: John Doe', 'Credit Score: 580', 'Income: 25,000/month', 'Existing Loans: High', 'Debt-to-Income Ratio: 65%',
+  'Decision: Loan Rejected', 'Low credit score below acceptable threshold', 'High existing liabilities', 'High debt-to-income ratio'];
+const ASKS = [
+  { q: 'Why was the loan rejected?', a: 'For three reasons: a low credit score, high existing liabilities and a high debt-to-income ratio.', src: [5, 6, 7, 8] },
+  { q: 'How much of their income goes to debt?', a: 'The debt-to-income ratio is 65%, on an income of 25,000 a month.', src: [2, 4] },
+  { q: 'Does the applicant own a home?', a: 'Information not found in the provided document.', src: [] },
+];
+REPORT.forEach(line => { const p = document.createElement('p'); p.textContent = line; $('#paper').append(p); });
+let typing;
+function ask(i, instant) {
+  const { a, src } = ASKS[i], box = $('#answer');
+  clearInterval(typing);
+  $('#asks').querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+  $('#paper').querySelectorAll('p').forEach((p, k) => p.classList.toggle('on', src.includes(k)));
+  const note = src.length ? `Based on the ${src.length} highlighted lines.` : 'It says so instead of guessing.';
+  const done = () => { box.innerHTML = ''; const s = document.createElement('small'); s.textContent = note; box.append(a, s); };
+  if (instant || still) return done();
+  const words = a.split(' '); let n = 0;
+  box.setAttribute('aria-busy', 'true');
+  typing = setInterval(() => {
+    box.textContent = words.slice(0, ++n).join(' ');
+    if (n >= words.length) { clearInterval(typing); box.removeAttribute('aria-busy'); done(); }
+  }, 45);
+}
+ASKS.forEach(({ q }, i) => {
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = q; b.onclick = () => ask(i); $('#asks').append(b);
+});
+ask(0, true);
+
+/* ---------- Shipment ---------- */
+const FIELDS = [['From', 'Mundra'], ['To', 'Rotterdam'], ['Weight', '18,400 kg'], ['Sails', '14 March'], ['Consignee', 'Van Dijk Textiles']];
+function field(i) {
+  document.querySelectorAll('#raw mark').forEach(m => m.classList.toggle('on', +m.dataset.k === i));
+  document.querySelectorAll('#fields button').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+}
+FIELDS.forEach(([k, v], i) => {
+  const b = document.createElement('button'); b.type = 'button';
+  b.innerHTML = `<span>${k}</span><b>${v}</b>`; b.onclick = () => field(i); b.onpointerenter = () => field(i);
+  $('#fields').append(b);
+});
+field(0);
+
+/* ---------- Chat ---------- */
+const TALK = [
+  { say: 'Where’s my shipment?', want: 'track a shipment', reply: 'Happy to check. It left the port this morning and should arrive on Friday.' },
+  { say: 'What would 2 containers cost?', want: 'get a rate', reply: 'Sure. Which port are they leaving from, and where are they going?' },
+  { say: 'I want to talk to a person', want: 'reach a person', reply: 'Of course. I’m passing this chat to the support team now.' },
+];
+const log = $('#log');
+function say(text, kind) {
+  const d = document.createElement('div'); d.className = 'msg ' + kind; d.textContent = text;
+  log.append(d); log.scrollTop = log.scrollHeight;
+}
+say('Hi! I can track shipments, quote rates or find you a person.', 'in');
+say(TALK[0].say, 'out'); say(TALK[0].reply, 'in');
+TALK.forEach(t => {
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = t.say;
+  b.onclick = () => {
+    const all = [...$('#says').children]; all.forEach(x => { x.disabled = true; });
+    say(t.say, 'out');
+    setTimeout(() => say('Understood as: ' + t.want, 'sys'), 450);
+    setTimeout(() => { say(t.reply, 'in'); all.forEach(x => { x.disabled = false; }); }, 1100);
+  };
+  $('#says').append(b);
+});
+</script>
+</body>
+</html>
