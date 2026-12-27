@@ -80,8 +80,19 @@ footer .mail{display:inline-block;margin-top:.6rem;font-size:clamp(1.375rem,4vw,
   </div>
 </header>
 <div class="wrap body">
-  <nav class="side" aria-label="Projects"><ul><li><a href="#rates">Freight rate prediction</a></li><li><a href="#pricing">Vehicle loan pricing</a></li><li><a href="#fairness">Fair lending check</a></li><li><a href="#chatbots">Customer chatbots</a></li><li><a href="#copilot">AI Credit Copilot</a></li><li><a href="#shipments">Shipment reader</a></li><li><a href="#api">Backend API, version 2</a></li></ul><button type="button" onclick="print()">Save as PDF</button></nav>
+  <nav class="side" aria-label="Projects"><ul><li><a href="#driving">Driving medical check</a></li><li><a href="#rates">Freight rate prediction</a></li><li><a href="#pricing">Vehicle loan pricing</a></li><li><a href="#fairness">Fair lending check</a></li><li><a href="#chatbots">Customer chatbots</a></li><li><a href="#copilot">AI Credit Copilot</a></li><li><a href="#society">Housing society app</a></li><li><a href="#property">Property site</a></li><li><a href="#tax">Tax quotes platform</a></li><li><a href="#shipments">Shipment reader</a></li><li><a href="#api">Backend API, version 2</a></li></ul><button type="button" onclick="print()">Save as PDF</button></nav>
   <main>
+    <article id="driving" style="--c:#6b2fa0">
+      <h2>Driving medical check</h2>
+      <ol class="flow" aria-label="How it works"><li>Camera and microphone</li><li>AI models on the phone</li><li>Nine short tests</li><li>Result summary</li></ol>
+      <dl>
+        <dt>The problem</dt><dd>A driving medical usually means visiting an examiner in person.</dd>
+        <dt>What we built</dt><dd>A prototype phone app that runs the check at home. It has nine vision, memory and movement tests, answered by voice, head turns or fingers, in English or Arabic. The camera models run on the phone, and no video is recorded or uploaded. It isn’t medically approved.</dd>
+        <dt>My part</dt><dd><ul><li>Worked across the whole app with one other developer</li></ul></dd>
+        <dt>Built with</dt><dd>React, TypeScript, MediaPipe, Capacitor for Android</dd>
+      </dl>
+    </article>
+
     <article id="rates" style="--c:#ff5a36">
       <h2>Freight rate prediction</h2>
       <ol class="flow" aria-label="How it works"><li>Shipment details</li><li>Prepare the data</li><li>Trained model</li><li>Predicted rate</li></ol>
@@ -135,6 +146,38 @@ footer .mail{display:inline-block;margin-top:.6rem;font-size:clamp(1.375rem,4vw,
         <dt>My part</dt><dd><ul><li>Designed and built all of it as a personal project</li></ul></dd>
         <dt>Built with</dt><dd>FastAPI, LangChain, FAISS, Hugging Face embeddings, Llama 3</dd>
       </dl><p class="try"><a href="https://github.com/akki5899/ai-credit-copilot">See the code on GitHub</a></p>
+    </article>
+
+    <article id="society" style="--c:#8a1f3d">
+      <h2>Housing society app</h2>
+      <ol class="flow" aria-label="How it works"><li>Visitor at the gate</li><li>Guard logs the visit</li><li>Resident approves</li><li>Visitor goes in</li></ol>
+      <dl>
+        <dt>The problem</dt><dd>Gated housing societies need to know who is coming in, and to keep track of who has paid their dues.</dd>
+        <dt>What we built</dt><dd>An app, still in development, where residents approve visitors from their phone and committees raise dues and record payments. Each society’s data is kept in its own database.</dd>
+        <dt>My part</dt><dd><ul><li>Worked across the whole app with one other developer</li></ul></dd>
+        <dt>Built with</dt><dd>Django Rest Framework, PostgreSQL, Celery, React, Capacitor for Android</dd>
+      </dl>
+    </article>
+
+    <article id="property" style="--c:#0b5f7a">
+      <h2>Property site without brokers</h2>
+      <ol class="flow" aria-label="How it works"><li>Owner lists a property</li><li>Tenant or buyer searches</li><li>They chat</li><li>They book a visit</li></ol>
+      <dl>
+        <dt>The problem</dt><dd>Finding a home through a broker adds a fee and puts someone between the owner and the tenant.</dd>
+        <dt>What we built</dt><dd>A website where owners, tenants and buyers deal with each other directly. Built with a small team.</dd>
+        <dt>My part</dt><dd><ul><li>Built the first version of the backend</li><li>Worked on listings, chat, visits, notifications and the admin area</li><li>Added a rule-based chatbot that finds matching homes and collects leads</li></ul></dd>
+        <dt>Built with</dt><dd>FastAPI, PostgreSQL, Next.js</dd>
+      </dl>
+    </article>
+
+    <article id="tax" style="--c:#8f4a00">
+      <h2>Tax quotes platform</h2>
+      <ol class="flow" aria-label="How it works"><li>Taxpayer sends a request</li><li>Tax agents send quotes</li><li>Taxpayer compares them</li><li>Chooses an agent</li></ol>
+      <dl>
+        <dt>The problem</dt><dd>The client had a website that connects taxpayers with tax agents, but its screens and API weren’t working properly.</dd>
+        <dt>What we did</dt><dd>We took over the existing project and got the screens and the API working.</dd>
+        <dt>My part</dt><dd><ul><li>Worked on the fixes as part of a small team</li></ul></dd>
+      </dl>
     </article>
 
     <article id="shipments" style="--c:#a86400">
