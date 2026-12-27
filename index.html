@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Akshat Shah, senior software engineer</title>
-<meta name="description" content="Akshat Shah builds AI and fintech software that runs in production. Try small demos of his projects.">
+<meta name="description" content="Akshat Shah builds AI and fintech software that runs in production. Explore interactive demos of his projects.">
 <meta name="theme-color" content="#bfe0f5">
 <meta property="og:title" content="Akshat Shah, senior software engineer">
-<meta property="og:description" content="I build AI and fintech software that runs in production. Take a drive through my work.">
+<meta property="og:description" content="I build AI and fintech software that runs in production. Explore my work through interactive demos.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://akshatshah.in/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141a3c'/%3E%3Cpath d='M3 20c0-3 2-4 5-4.500l4-4.500h8l5 4.500c3 .5 4 2 4 4.500z' fill='%23ff5a36'/%3E%3Ccircle cx='10' cy='21' r='3' fill='%23fff'/%3E%3Ccircle cx='23' cy='21' r='3' fill='%23fff'/%3E%3C/svg%3E">
@@ -265,13 +265,13 @@ h1{font-size:clamp(2.75rem,7vw,5.75rem);letter-spacing:-.045em;line-height:.95}
       <a href="#work">Demos</a>
       <a class="opt" href="#experience">Experience</a>
       <a class="opt" href="#contact">Contact</a>
-      <a href="work.html">Work notes</a>
+      <a href="work.html">Case studies</a>
     </nav>
   </div>
   <div class="wrap pitch">
     <div>
       <h1>I build AI and fintech software that runs in production</h1>
-      <p class="lede">I’m Akshat, a senior software engineer with <span id="exp">experience going back to 2021</span>. Drive along the road to see what I make.</p>
+      <p class="lede">I’m Akshat, a senior software engineer with <span id="exp">experience going back to 2021</span>. Drive along the road to explore my work.</p>
     </div>
     <div class="stop">
       <div id="stop" aria-live="polite"></div>
@@ -296,32 +296,32 @@ h1{font-size:clamp(2.75rem,7vw,5.75rem);letter-spacing:-.045em;line-height:.95}
 
 <main>
 <div class="wrap intro" id="work">
-  <h2>Now try some of it</h2>
-  <p>Six projects from my work and my own time, each with a small demo you can play with. The data is made up. For how the real ones worked, read my <a href="work.html">work notes</a>.</p>
+  <h2>Explore the work</h2>
+  <p>Six professional and personal projects, each with an interactive demo. All demo data is fictional. My <a href="work.html">case studies</a> explain how the original systems were designed.</p>
 </div>
 
 <section class="stage rates flip" id="rates">
   <div class="wrap">
     <div class="copy">
       <h2>Freight rate prediction</h2>
-      <p>What should it cost to ship this? I built an engine that predicts freight rates, then deployed it and monitored it.</p>
-      <p>This small model just learned from 300 made-up shipments, in your browser. Change the shipment and see what moves the price.</p>
-      <p class="meta">Python and Scikit-learn. <a href="work.html#rates">Read how it worked</a></p>
+      <p>I developed an engine that predicts freight rates to support logistics planning and pricing, deployed it to production and monitored its performance.</p>
+      <p>This demo trains a regression model in your browser on 300 synthetic shipments. Adjust the shipment to see how each factor affects the predicted rate.</p>
+      <p class="meta">Python and Scikit-learn. <a href="work.html#rates">Read the case study</a></p>
     </div>
     <div class="demo">
       <div class="ask2">
         <label for="route">Route</label><label for="tons">Weight: <output id="tonsv" for="tons"></output></label>
         <select id="route"></select><input class="slider" id="tons" type="range" min="1" max="26" value="12">
       </div>
-      <fieldset class="pick seas" id="season"><legend>Season</legend>
-        <label><input type="radio" name="season" value="-1"><span>Quiet</span></label>
+      <fieldset class="pick seas" id="season"><legend>Demand season</legend>
+        <label><input type="radio" name="season" value="-1"><span>Low</span></label>
         <label><input type="radio" name="season" value="0" checked><span>Normal</span></label>
-        <label><input type="radio" name="season" value="1"><span>Busy</span></label>
+        <label><input type="radio" name="season" value="1"><span>Peak</span></label>
       </fieldset>
       <div class="pay" aria-live="polite"><span id="freight"></span> <small id="give"></small></div>
-      <svg class="plot" id="plot" viewBox="0 0 600 150" role="img" aria-label="Past shipments by distance and price, with yours marked"></svg>
+      <svg class="plot" id="plot" viewBox="0 0 600 150" role="img" aria-label="Synthetic shipments by distance and price, with your shipment marked"></svg>
       <ul class="why" id="why"></ul>
-      <p class="hint">Bars show how each part moves the price from the average shipment. This is a simple example, not the engine I built at work.</p>
+      <p class="hint">The bars show how each factor moves the prediction above or below the average shipment. This is a simplified illustration, not the production engine.</p>
     </div>
   </div>
 </section>
@@ -330,26 +330,26 @@ h1{font-size:clamp(2.75rem,7vw,5.75rem);letter-spacing:-.045em;line-height:.95}
   <div class="wrap">
     <div class="copy">
       <h2>Vehicle loan pricing</h2>
-      <p>A product that prices vehicle loans for credit unions. I built the API and own the product end to end. It’s live in production.</p>
-      <p>Make the loan longer. The payment drops, but the interest climbs.</p>
-      <p class="meta">Python and FastAPI. <a href="work.html#pricing">Read how it works</a></p>
+      <p>A pricing product for credit unions that offer vehicle loans. I developed the API and own the product end to end. It is live in production.</p>
+      <p>Extend the term to see how a lower monthly payment increases the total interest.</p>
+      <p class="meta">Python and FastAPI. <a href="work.html#pricing">Read the case study</a></p>
     </div>
     <div class="demo quote">
-      <fieldset class="pick" id="pick"><legend>How old is the car?</legend>
+      <fieldset class="pick" id="pick"><legend>Vehicle age</legend>
         <label><input type="radio" name="car" value="0"><span>New</span></label>
         <label><input type="radio" name="car" value="1" checked><span>3 years</span></label>
         <label><input type="radio" name="car" value="2"><span>8 years</span></label>
       </fieldset>
-      <div class="pay"><span id="pay">$0</span> <small>a month</small></div>
-      <input class="slider" id="months" type="range" min="12" max="84" step="1" value="48" aria-label="Loan length in months">
+      <div class="pay"><span id="pay">$0</span> <small>per month</small></div>
+      <input class="slider" id="months" type="range" min="12" max="84" step="1" value="48" aria-label="Loan term in months">
       <dl>
-        <dt>Length</dt><dd id="term"></dd>
-        <dt>Loan</dt><dd id="amt"></dd>
-        <dt>Rate</dt><dd id="rate"></dd>
-        <dt>Interest paid</dt><dd id="int"></dd>
+        <dt>Term</dt><dd id="term"></dd>
+        <dt>Loan amount</dt><dd id="amt"></dd>
+        <dt>Annual rate</dt><dd id="rate"></dd>
+        <dt>Total interest</dt><dd id="int"></dd>
       </dl>
       <div class="split" aria-hidden="true"><i id="share"></i></div>
-      <p class="hint">Example rates I made up, not a real lender’s.</p>
+      <p class="hint">Illustrative rates only. They do not represent any lender’s pricing.</p>
     </div>
   </div>
 </section>
@@ -357,20 +357,20 @@ h1{font-size:clamp(2.75rem,7vw,5.75rem);letter-spacing:-.045em;line-height:.95}
 <section class="stage fair flip" id="fair">
   <div class="wrap">
     <div class="copy">
-      <h2>Fair lending check</h2>
-      <p>One rule for everyone can still turn away one group far more often. I designed and built the logic and API that help lenders spot that kind of bias in their decisions.</p>
-      <p>Move the cut-off and compare the two groups.</p>
-      <p class="meta">Python. <a href="work.html#fairness">Read how it works</a></p>
+      <h2>Fair lending analysis</h2>
+      <p>A uniform credit policy can still affect one group disproportionately. I designed and developed the logic and API that help lenders identify potential bias in their decisions.</p>
+      <p>Adjust the minimum credit score to compare approval rates across two groups.</p>
+      <p class="meta">Python. <a href="work.html#fairness">Read the case study</a></p>
     </div>
     <div class="demo">
-      <div class="grp"><span>Group A approved</span><b id="ra"></b></div>
+      <div class="grp"><span>Group A approval rate</span><b id="ra"></b></div>
       <svg class="dots" id="da" viewBox="0 0 600 100" aria-hidden="true"></svg>
-      <div class="grp"><span>Group B approved</span><b id="rb"></b></div>
+      <div class="grp"><span>Group B approval rate</span><b id="rb"></b></div>
       <svg class="dots" id="db" viewBox="0 0 600 100" aria-hidden="true"></svg>
-      <label class="cut" for="cut">Approve credit scores from <output id="cutv" for="cut"></output></label>
+      <label class="cut" for="cut">Minimum credit score: <output id="cutv" for="cut"></output></label>
       <input class="slider" id="cut" type="range" min="520" max="700" step="20" value="640">
       <div class="ratio" aria-live="polite"><strong id="air"></strong><p id="airt"></p></div>
-      <p class="hint">Made-up applicants. This shows the general idea, not a real lender’s method.</p>
+      <p class="hint">Fictional applicants. This illustrates the general concept, not any lender’s methodology.</p>
     </div>
   </div>
 </section>
@@ -378,15 +378,15 @@ h1{font-size:clamp(2.75rem,7vw,5.75rem);letter-spacing:-.045em;line-height:.95}
 <section class="stage bot" id="chatbot">
   <div class="wrap">
     <div class="copy">
-      <h2>Customer chatbot</h2>
-      <p>A virtual assistant that answered customer questions on WhatsApp and webchat. It worked out what someone wanted, then replied. I’ve built 5+ assistants like this.</p>
-      <p>Tap a message to send it.</p>
-      <p class="meta">Django Rest Framework, Dialogflow and Rasa. <a href="work.html#chatbots">Read how it worked</a></p>
+      <h2>Customer support assistant</h2>
+      <p>A virtual assistant that handled customer queries on WhatsApp and webchat by identifying the intent behind each message. I have developed more than five assistants of this kind.</p>
+      <p>Select a message to start the conversation.</p>
+      <p class="meta">Django Rest Framework, Dialogflow and Rasa. <a href="work.html#chatbots">Read the case study</a></p>
     </div>
     <div class="demo">
       <div class="log" id="log" role="log" tabindex="0" aria-label="Chat"></div>
       <div class="says" id="says"></div>
-      <p class="hint">A short scripted sample.</p>
+      <p class="hint">A scripted demonstration.</p>
     </div>
   </div>
 </section>
@@ -395,9 +395,9 @@ h1{font-size:clamp(2.75rem,7vw,5.75rem);letter-spacing:-.045em;line-height:.95}
   <div class="wrap">
     <div class="copy">
       <h2>AI Credit Copilot</h2>
-      <p>Ask about a credit report and get an answer that points to the lines it came from. The model runs on your own computer, so the report never leaves it.</p>
+      <p>A retrieval-augmented generation (RAG) assistant that answers questions about credit reports and highlights the supporting evidence. The language model runs locally, so documents are not sent to an external AI service.</p>
       <p class="meta">Personal project. FastAPI, LangChain, FAISS and Llama 3.</p>
-      <p><a href="https://github.com/akki5899/ai-credit-copilot">See the code on GitHub</a></p>
+      <p><a href="https://github.com/akki5899/ai-credit-copilot">View the source code on GitHub</a></p>
     </div>
     <div>
       <div class="demo">
@@ -407,7 +407,7 @@ h1{font-size:clamp(2.75rem,7vw,5.75rem);letter-spacing:-.045em;line-height:.95}
           <div class="answer" id="answer" aria-live="polite"></div>
         </div>
       </div>
-      <p class="hint">Uses the project’s own sample report, with answers saved in advance.</p>
+      <p class="hint">This demo uses the project’s sample report and prepared answers.</p>
     </div>
   </div>
 </section>
@@ -415,51 +415,51 @@ h1{font-size:clamp(2.75rem,7vw,5.75rem);letter-spacing:-.045em;line-height:.95}
 <section class="stage ship" id="shipment">
   <div class="wrap">
     <div class="copy">
-      <h2>Shipment reader</h2>
-      <p>Logistics documents arrive as messy text. This platform read them, pulled out what mattered, summarized them and made them searchable.</p>
-      <p>Pick a field to see where it came from.</p>
-      <p class="meta">Django, NLP and Elasticsearch. <a href="work.html#shipments">Read how it worked</a></p>
+      <h2>Shipping document processing</h2>
+      <p>Logistics documents often arrive as unstructured text. This platform used natural language processing to extract key details, summarize each document and make it searchable.</p>
+      <p>Select a field to see its source in the original message.</p>
+      <p class="meta">Django, NLP and Elasticsearch. <a href="work.html#shipments">Read the case study</a></p>
     </div>
     <div class="demo">
 <pre id="raw">Pls note cargo ex <mark data-k="0">Mundra</mark> to <mark data-k="1">Rotterdam</mark>, 2 x 40ft,
 abt <mark data-k="2">18,400 kgs</mark> cotton yarn. Vsl sails <mark data-k="3">14 March</mark>.
 Consignee <mark data-k="4">Van Dijk Textiles</mark>. Kindly arrange docs.</pre>
       <div class="fields" id="fields"></div>
-      <p class="hint">An invented message, to show the idea.</p>
+      <p class="hint">A fictional message, for illustration.</p>
     </div>
   </div>
 </section>
 
 <section class="plain" id="experience">
   <div class="wrap">
-    <h2>Where I’ve worked</h2>
+    <h2>Professional experience</h2>
 
     <article class="job" style="--c:#ff5a36">
       <div>
         <h3>Fintech company</h3>
         <p>Senior Software Engineer</p>
         <div class="bar" data-from="2024-08"></div>
-        <p class="when">Aug 2024 to now, <span class="n"></span></p>
+        <p class="when">Aug 2024 to present, <span class="n"></span></p>
       </div>
       <ul>
-        <li>Built the API for a vehicle loan pricing product and now own it end to end.</li>
-        <li>Designed and built the fair lending logic and API.</li>
-        <li>Contribute to credit decisioning rollouts for credit unions and other lenders.</li>
-        <li>Support go-lives, tracing API and data problems through the logs.</li>
+        <li>Developed the API for a vehicle loan pricing product and now own the product end to end.</li>
+        <li>Designed and developed the fair lending logic and API.</li>
+        <li>Contribute to credit decisioning implementations for credit unions and other lenders.</li>
+        <li>Support production launches, diagnosing API and data issues through log analysis.</li>
       </ul>
     </article>
 
     <article class="job" style="--c:#2440d6">
       <div>
         <h3>Compliance software company</h3>
-        <p>Software Engineer, then Senior from Feb 2024</p>
+        <p>Promoted to Senior Software Engineer in Feb 2024</p>
         <div class="bar" data-from="2023-08" data-to="2024-07"></div>
         <p class="when">Aug 2023 to Aug 2024, <span class="n"></span></p>
       </div>
       <ul>
-        <li>Led version 2 of the backend API, making it faster with async views and better database queries. Named Star Performer for it.</li>
-        <li>Worked with DevOps on deployment pipelines, automated tests and staging.</li>
-        <li>Mentored 3 junior engineers.</li>
+        <li>Led the second version of the backend API, improving response times with async views and optimized database queries. Recognized as Star Performer for this work.</li>
+        <li>Collaborated with DevOps on deployment pipelines, automated testing and staging environments.</li>
+        <li>Mentored three junior engineers and conducted code reviews.</li>
       </ul>
     </article>
 
@@ -471,15 +471,15 @@ Consignee <mark data-k="4">Van Dijk Textiles</mark>. Kindly arrange docs.</pre>
         <p class="when">Feb 2021 to Aug 2023, <span class="n"></span></p>
       </div>
       <ul>
-        <li>Built, deployed and monitored an engine that predicts freight rates, using Scikit-learn.</li>
-        <li>Built 5+ virtual assistants and expanded a platform that reads shipping documents.</li>
-        <li>Connected CRM systems, and used Celery and Redis in Django services.</li>
+        <li>Developed, deployed and monitored a freight rate prediction engine using Scikit-learn.</li>
+        <li>Developed more than five virtual assistants and expanded a document processing platform for logistics.</li>
+        <li>Integrated CRM systems and used Celery and Redis in Django services.</li>
       </ul>
     </article>
 
     <div class="more">
       <div>
-        <h3>I work with</h3>
+        <h3>Technical skills</h3>
         <ul>
           <li>Scikit-learn, LangChain, FAISS, Dialogflow, Rasa</li>
           <li>Python, Django, Django Rest Framework, FastAPI, Celery</li>
@@ -488,16 +488,16 @@ Consignee <mark data-k="4">Van Dijk Textiles</mark>. Kindly arrange docs.</pre>
         </ul>
       </div>
       <div>
-        <h3>I studied</h3>
+        <h3>Education</h3>
         <ul>
           <li>MSc in AI and Machine Learning<small>Gujarat University, 2019 to 2021</small></li>
           <li>BSc in Computer Applications and IT<small>KSSBM, Gujarat University, 2016 to 2019</small></li>
         </ul>
       </div>
       <div>
-        <h3>Along the way</h3>
+        <h3>Awards and certificates</h3>
         <ul>
-          <li>2nd place, company hackathon</li>
+          <li>Second place, company hackathon</li>
           <li>Neural Networks and Deep Learning<small>deeplearning.ai, 2020</small></li>
           <li>Python Django<small>Udemy, 2022</small></li>
           <li>Crash Course on Python</li>
@@ -511,12 +511,12 @@ Consignee <mark data-k="4">Van Dijk Textiles</mark>. Kindly arrange docs.</pre>
 <footer class="end" id="contact">
   <div class="stars" aria-hidden="true"></div>
   <div class="wrap">
-    <h2>Where are you headed?</h2>
-    <p>If you’re hiring or building something, tell me about it. Email is the best way to reach me.</p>
+    <h2>Let’s work together</h2>
+    <p>I would be glad to hear about roles and projects in AI and fintech. Email is the best way to reach me.</p>
     <a class="mail" href="mailto:akshat199shah@gmail.com">akshat199shah@gmail.com</a>
     <div class="links">
       <a href="https://github.com/akki5899">GitHub</a>
-      <a href="work.html">Work notes</a>
+      <a href="work.html">Case studies</a>
     </div>
   </div>
   <div class="road" aria-hidden="true"></div>
@@ -545,12 +545,12 @@ document.querySelectorAll('.bar').forEach(b => {
 
 /* ---------- The road: edit this list to change the stops ---------- */
 const STOPS = [
-  { name: 'Machine learning', title: 'Machine learning', text: 'I built an engine that predicts freight rates, then deployed and monitored it.', using: 'Scikit-learn, Python', link: ['Try the demo', '#rates'] },
-  { name: 'Fintech', title: 'Fintech', text: 'I build software that prices vehicle loans and checks lending decisions for bias.', using: 'Python, FastAPI', link: ['Try the demos', '#pricing'] },
-  { name: 'Chatbots', title: 'Chatbots', text: 'I built 5+ virtual assistants, including one that answers customers on WhatsApp.', using: 'Dialogflow, Rasa, Django Rest Framework', link: ['Try the demo', '#chatbot'] },
-  { name: 'AI apps', title: 'AI apps', text: 'I built an assistant that answers questions about credit documents and shows where each answer came from.', using: 'LangChain, FAISS, Llama 3', link: ['Try the demo', '#copilot'] },
-  { name: 'Data', title: 'Data and search', text: 'I turned messy shipping documents into clean, searchable records.', using: 'Django, NLP, Elasticsearch', link: ['Try the demo', '#shipment'] },
-  { name: 'Backends', title: 'Backends and APIs', text: 'I led version 2 of a backend API, made it faster and mentored 3 engineers.', using: 'Django, PostgreSQL, Redis, Celery', link: ['Read how it worked', 'work.html#api'] },
+  { name: 'Machine learning', title: 'Machine learning', text: 'I developed a freight rate prediction engine, deployed it to production and monitored its performance.', using: 'Scikit-learn, Python', link: ['Try the demo', '#rates'] },
+  { name: 'Fintech', title: 'Fintech', text: 'I develop systems that price vehicle loans and assess lending decisions for potential bias.', using: 'Python, FastAPI', link: ['Try the demos', '#pricing'] },
+  { name: 'Chatbots', title: 'Chatbots', text: 'I developed more than five virtual assistants, including one that supports customers on WhatsApp.', using: 'Dialogflow, Rasa, Django Rest Framework', link: ['Try the demo', '#chatbot'] },
+  { name: 'Generative AI', title: 'Generative AI', text: 'I designed an assistant that answers questions about credit documents and cites its sources.', using: 'LangChain, FAISS, Llama 3', link: ['Try the demo', '#copilot'] },
+  { name: 'Data', title: 'Data and search', text: 'I transformed unstructured shipping documents into structured, searchable records.', using: 'Django, NLP, Elasticsearch', link: ['Try the demo', '#shipment'] },
+  { name: 'Backends', title: 'Backends and APIs', text: 'I led the second version of a backend API, improved its response times and mentored three engineers.', using: 'Django, PostgreSQL, Redis, Celery', link: ['Read the case study', 'work.html#api'] },
 ];
 const hero = $('#hero'), drive = $('#drive'), end = STOPS.length - 1;
 STOPS.forEach((s, i) => {
@@ -595,12 +595,12 @@ const miss = avg(SHIPS.map(s => Math.abs(s.y - guess(s.x))));
 const px = km => 8 + (km - 1.5) / 11 * 584, py = v => 128 - (v - 200) / 3700 * 122;
 $('#route').innerHTML = ROUTES.map(([n, km]) => `<option value="${km / 1000}">${n}</option>`).join('');
 $('#route').selectedIndex = 1;
-$('#plot').innerHTML = SHIPS.map(s => `<circle cx="${px(s.x[0]).toFixed(1)}" cy="${py(s.y).toFixed(1)}" r="4"/>`).join('') + '<circle class="you" r="10"/><text x="8" y="148">Shorter trips</text><text x="592" y="148" text-anchor="end">Longer trips</text>';
+$('#plot').innerHTML = SHIPS.map(s => `<circle cx="${px(s.x[0]).toFixed(1)}" cy="${py(s.y).toFixed(1)}" r="4"/>`).join('') + '<circle class="you" r="10"/><text x="8" y="148">Shorter routes</text><text x="592" y="148" text-anchor="end">Longer routes</text>';
 function freight() {
   const x = [+$('#route').value, +$('#tons').value, +document.querySelector('#season input:checked').value], p = parts(x), v = guess(x);
   $('#tonsv').textContent = x[1] + (x[1] === 1 ? ' ton' : ' tons');
   $('#freight').textContent = usd(Math.round(v / 10) * 10);
-  $('#give').textContent = `usually within ${usd(Math.round(miss / 10) * 10)}`;
+  $('#give').textContent = `average error ${usd(Math.round(miss / 10) * 10)}`;
   const y = $('#plot .you'); y.setAttribute('cx', px(x[0])); y.setAttribute('cy', py(v));
   $('#why').innerHTML = ['Distance', 'Weight', 'Season'].map((n, j) => {
     const w = Math.min(50, Math.abs(p[j]) / 1000 * 50), r = Math.round(p[j] / 10) * 10;
@@ -656,8 +656,8 @@ function fairness() {
   $('#cutv').textContent = cut;
   $('#air').textContent = air.toFixed(2);
   $('#airt').textContent = air < .8
-    ? 'Group B is approved much less often. Below 0.80 is a common warning sign.'
-    : 'The groups are close enough to pass the common 0.80 check.';
+    ? 'Group B’s approval rate is significantly lower. A ratio below 0.80 commonly prompts further review.'
+    : 'The ratio meets the commonly used 0.80 threshold.';
 }
 $('#cut').addEventListener('input', fairness); fairness();
 
@@ -665,8 +665,8 @@ $('#cut').addEventListener('input', fairness); fairness();
 const REPORT = ['Applicant Name: John Doe', 'Credit Score: 580', 'Income: 25,000/month', 'Existing Loans: High', 'Debt-to-Income Ratio: 65%',
   'Decision: Loan Rejected', 'Low credit score below acceptable threshold', 'High existing liabilities', 'High debt-to-income ratio'];
 const ASKS = [
-  { q: 'Why was the loan rejected?', a: 'For three reasons: a low credit score, high existing liabilities and a high debt-to-income ratio.', src: [5, 6, 7, 8] },
-  { q: 'How much of their income goes to debt?', a: 'The debt-to-income ratio is 65%, on an income of 25,000 a month.', src: [2, 4] },
+  { q: 'Why was the loan rejected?', a: 'The report cites three reasons: a low credit score, high existing liabilities and a high debt-to-income ratio.', src: [5, 6, 7, 8] },
+  { q: 'What is the applicant’s debt-to-income ratio?', a: 'The debt-to-income ratio is 65%, based on a monthly income of 25,000.', src: [2, 4] },
   { q: 'Does the applicant own a home?', a: 'Information not found in the provided document.', src: [] },
 ];
 REPORT.forEach(line => { const p = document.createElement('p'); p.textContent = line; $('#paper').append(p); });
@@ -676,7 +676,7 @@ function ask(i, instant) {
   clearInterval(typing);
   $('#asks').querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
   $('#paper').querySelectorAll('p').forEach((p, k) => p.classList.toggle('on', src.includes(k)));
-  const note = src.length ? `Based on the ${src.length} highlighted lines.` : 'It says so instead of guessing.';
+  const note = src.length ? `Based on the ${src.length} highlighted lines.` : 'The assistant states when the document does not contain an answer.';
   const done = () => { box.innerHTML = ''; const s = document.createElement('small'); s.textContent = note; box.append(a, s); };
   if (instant || still) return done();
   const words = a.split(' '); let n = 0;
@@ -692,7 +692,7 @@ ASKS.forEach(({ q }, i) => {
 ask(0, true);
 
 /* ---------- Shipment ---------- */
-const FIELDS = [['From', 'Mundra'], ['To', 'Rotterdam'], ['Weight', '18,400 kg'], ['Sails', '14 March'], ['Consignee', 'Van Dijk Textiles']];
+const FIELDS = [['Origin', 'Mundra'], ['Destination', 'Rotterdam'], ['Weight', '18,400 kg'], ['Departure', '14 March'], ['Consignee', 'Van Dijk Textiles']];
 function field(i) {
   document.querySelectorAll('#raw mark').forEach(m => m.classList.toggle('on', +m.dataset.k === i));
   document.querySelectorAll('#fields button').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
@@ -706,23 +706,23 @@ field(0);
 
 /* ---------- Chat ---------- */
 const TALK = [
-  { say: 'Where’s my shipment?', want: 'track a shipment', reply: 'Happy to check. It left the port this morning and should arrive on Friday.' },
-  { say: 'What would 2 containers cost?', want: 'get a rate', reply: 'Sure. Which port are they leaving from, and where are they going?' },
-  { say: 'I want to talk to a person', want: 'reach a person', reply: 'Of course. I’m passing this chat to the support team now.' },
+  { say: 'Where’s my shipment?', want: 'track a shipment', reply: 'Your shipment left the port this morning and is expected to arrive on Friday.' },
+  { say: 'What would 2 containers cost?', want: 'request a rate', reply: 'Certainly. Please share the ports of origin and destination.' },
+  { say: 'I’d like to speak to an agent', want: 'speak to an agent', reply: 'Of course. I am transferring this conversation to our support team.' },
 ];
 const log = $('#log');
 function say(text, kind) {
   const d = document.createElement('div'); d.className = 'msg ' + kind; d.textContent = text;
   log.append(d); log.scrollTop = log.scrollHeight;
 }
-say('Hi! I can track shipments, quote rates or find you a person.', 'in');
+say('Hello! I can track shipments, provide rates or connect you with our support team.', 'in');
 say(TALK[0].say, 'out'); say(TALK[0].reply, 'in');
 TALK.forEach(t => {
   const b = document.createElement('button'); b.type = 'button'; b.textContent = t.say;
   b.onclick = () => {
     const all = [...$('#says').children]; all.forEach(x => { x.disabled = true; });
     say(t.say, 'out');
-    setTimeout(() => say('Understood as: ' + t.want, 'sys'), 450);
+    setTimeout(() => say('Intent identified: ' + t.want, 'sys'), 450);
     setTimeout(() => { say(t.reply, 'in'); all.forEach(x => { x.disabled = false; }); }, 1100);
   };
   $('#says').append(b);
