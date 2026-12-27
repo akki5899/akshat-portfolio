@@ -110,6 +110,23 @@ h1{font-size:clamp(2.75rem,7vw,5.75rem);letter-spacing:-.045em;line-height:.95}
 .demo{border-radius:14px;padding:clamp(1.15rem,2.6vw,2rem);min-width:0}
 .hint{font-size:.9375rem;line-height:1.45;margin-top:1rem}
 
+.sight{background:#cfe6ee}
+.sight .demo{background:#fff;max-width:520px;width:100%;justify-self:center}
+.sight .count{display:flex;justify-content:space-between;align-items:center;font-weight:600}
+.sight .marks6{display:flex;gap:.4rem}
+.sight .marks6 i{width:12px;height:12px;border-radius:50%;border:2px solid #7c829b}
+.sight .marks6 .now{border-color:var(--ink);border-width:4px}
+.sight .marks6 .yes{background:#146c4f;border-color:#146c4f}.sight .marks6 .no{background:var(--red);border-color:var(--red);border-radius:2px}
+.sight .chart{height:200px;display:grid;place-items:center;text-align:center}
+.sight .chart svg{display:block;fill:#000}
+.sight .chart b{font-size:3rem;line-height:1.1;letter-spacing:-.03em;display:block}
+.sight .chart p{max-width:24em;margin-top:.4rem}
+.sight .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+.sight .keys button,.sight .again{border:0;border-radius:8px;background:var(--ink);color:#fff;font-weight:650;padding:.75rem .3rem;min-height:48px}
+.sight .keys button:hover,.sight .again:hover{background:#2b3470}
+.sight .again{width:100%}
+.sight [hidden]{display:none}
+.sight .told{min-height:1.6em;margin-top:.8rem;font-weight:600}
 .rates{background:#47285c;color:#fff}
 .rates .demo{background:#fff;color:var(--ink)}
 .rates .pay{margin-top:.2rem}
@@ -162,6 +179,33 @@ h1{font-size:clamp(2.75rem,7vw,5.75rem);letter-spacing:-.045em;line-height:.95}
 .answer{min-height:8.5em}
 .answer small{display:block;margin-top:.5rem;font-size:.9375rem;color:var(--soft)}
 
+.team{background:var(--night);color:#fff;padding:clamp(3.5rem,8vw,6.5rem) 0}
+.tm-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto;gap:1.75rem clamp(1.5rem,2.6vw,2.25rem);margin-top:clamp(2rem,4vw,3rem)}
+.tm-card{display:grid;grid-template-rows:subgrid;grid-row:span 2;min-width:0}
+.tm-card h3{font-size:1.625rem;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.tm-card .tm-text p{margin-top:.7rem;text-wrap:pretty}
+.tm-card .tm-meta{font-size:.9375rem;opacity:.86}
+.tm-box{background:#fff;color:var(--ink);border-radius:14px;padding:1.25rem;display:flex;flex-direction:column;min-height:25rem}
+.tm-box .hint{margin-top:auto;padding-top:1rem}
+.tm-box button{font-weight:650;border-radius:8px;min-height:44px;padding:.5rem .8rem;border:1.5px solid var(--ink);background:#fff;color:var(--ink)}
+.tm-box button:hover,.tm-box .tm-main{background:var(--ink);color:#fff}.tm-box .tm-main:hover{background:#2b3470}
+.tm-who{font-weight:650;color:#8a1f3d}
+.tm-big{font-size:1.375rem;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin:.35rem 0 .2rem}
+.tm-row{display:flex;gap:.5rem;margin-top:1rem}.tm-row button{flex:1}
+.tm-list{margin-top:1rem;border-top:1px solid var(--line)}
+.tm-list li{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.6rem 0;border-bottom:1px solid var(--line);line-height:1.35}
+.tm-list small{display:block;color:var(--soft);font-size:.9375rem}
+.tm-list b{white-space:nowrap}
+.tm-find{display:flex;gap:.5rem;margin-top:.4rem}
+.tm-find input{flex:1;min-width:0;font:inherit;color:inherit;border:1.5px solid #7c829b;border-radius:8px;padding:.5rem .7rem}
+.tm-box label{font-weight:650}
+.tm-try{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin-top:.6rem}
+.tm-box .tm-try button{border:0;padding:0;min-height:32px;background:none;color:#0b5f7a;font-weight:600;text-decoration:underline;text-underline-offset:.2em}
+.tm-box .tm-try button:hover{color:var(--ink)}
+.tm-got{margin-top:.8rem;font-weight:600}
+.tm-box .pick{margin-bottom:0}
+@media (max-width:1000px){.tm-grid{display:block}.tm-card{grid-template-rows:none;grid-template-columns:5fr 7fr;gap:1.5rem 2rem;align-items:start}.tm-card+.tm-card{margin-top:3rem}.tm-box{min-height:22rem}}
+@media (max-width:700px){.tm-card{grid-template-columns:minmax(0,1fr)}}
 .ship{background:#ffbf3f}
 .ship .demo{background:#fff}
 .ship pre{font:500 .9rem/1.75 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;background:#fff6e0;border-radius:8px;padding:1rem 1.1rem;color:#4b4a5c}
@@ -297,8 +341,29 @@ h1{font-size:clamp(2.75rem,7vw,5.75rem);letter-spacing:-.045em;line-height:.95}
 <main>
 <div class="wrap intro" id="work">
   <h2>Now try some of it</h2>
-  <p>Six projects from my work and my own time, each with a small demo you can play with. The data is made up. For how the real ones worked, read my <a href="work.html">work notes</a>.</p>
+  <p>Ten projects from my work and my own time, each with a small demo you can play with. The data is made up. For how the real ones worked, read my <a href="work.html">work notes</a>.</p>
 </div>
+
+<section class="stage sight" id="sight">
+  <div class="wrap">
+    <div class="copy">
+      <h2>Driving medical check</h2>
+      <p>A prototype phone app that runs a driving medical at home. It has nine vision, memory and movement tests. You answer by voice, head turns or fingers, and the camera models run on the phone.</p>
+      <p>Try one of its vision tests. Which way do the arms of the E point?</p>
+      <p class="meta">React, TypeScript and MediaPipe. Built with one other developer. <a href="work.html#driving">Read how it works</a></p>
+    </div>
+    <div class="demo" id="eye">
+      <div class="count"><span id="eyen"></span><span class="marks6" id="eyed" aria-hidden="true"></span></div>
+      <div class="chart" id="eyec"></div>
+      <div class="keys" id="eyek" role="group" aria-label="Which way do the arms point?">
+        <button type="button" data-d="2">Left</button><button type="button" data-d="3">Up</button><button type="button" data-d="1">Down</button><button type="button" data-d="0">Right</button>
+      </div>
+      <button type="button" class="again" id="eyea" hidden>Try again</button>
+      <p class="told" id="eyet" aria-live="polite"></p>
+      <p class="hint">This is a sample, not an eye test. The real app sets each letter’s size for how far away you stand.</p>
+    </div>
+  </div>
+</section>
 
 <section class="stage rates flip" id="rates">
   <div class="wrap">
@@ -408,6 +473,60 @@ h1{font-size:clamp(2.75rem,7vw,5.75rem);letter-spacing:-.045em;line-height:.95}
         </div>
       </div>
       <p class="hint">Uses the project’s own sample report, with answers saved in advance.</p>
+    </div>
+  </div>
+</section>
+
+<section class="team" id="team">
+  <div class="wrap">
+    <h2>Products built with a team</h2>
+    <div class="tm-grid">
+      <article class="tm-card" id="society">
+        <div class="tm-text">
+          <h3>Housing society app</h3>
+          <p>The guard logs a visitor and the resident approves from their phone. Committees also raise dues and record payments. It’s still in development.</p>
+          <p class="tm-meta">Django, React and Android. <a href="work.html#society">Read how it works</a></p>
+        </div>
+        <div class="tm-box">
+          <div id="gate" aria-live="polite"></div>
+          <div class="tm-row" id="gateb"></div>
+          <ul class="tm-list" id="gatel" aria-label="Visitor log"></ul>
+          <p class="hint">Made-up visitors. You play both the guard and the resident.</p>
+        </div>
+      </article>
+      <article class="tm-card" id="property">
+        <div class="tm-text">
+          <h3>Property site without brokers</h3>
+          <p>Owners, tenants and buyers deal directly. I built the first backend and a chatbot that finds homes from a plain sentence.</p>
+          <p class="tm-meta">FastAPI, PostgreSQL and Next.js. <a href="work.html#property">Read how it works</a></p>
+        </div>
+        <div class="tm-box">
+          <form id="homef"><label for="homeq">What are you looking for?</label>
+            <div class="tm-find"><input id="homeq" type="text" maxlength="90" autocomplete="off" value="2 BHK in Pune under 30k"><button class="tm-main">Find</button></div>
+          </form>
+          <div class="tm-try" id="homet"><button type="button">Rent in Mumbai under 50k</button><button type="button">Buy a 3 BHK under 1.5 crore</button></div>
+          <p class="tm-got" id="homeg" aria-live="polite"></p>
+          <ul class="tm-list" id="homel"></ul>
+          <p class="hint">Made-up homes. It uses simple rules to read your sentence, not AI.</p>
+        </div>
+      </article>
+      <article class="tm-card" id="tax">
+        <div class="tm-text">
+          <h3>Tax quotes platform</h3>
+          <p>Taxpayers ask for quotes and choose a tax agent. The screens and API weren’t working when we took it on, and we got them running.</p>
+          <p class="tm-meta">Fixed with a small team. <a href="work.html#tax">Read what we did</a></p>
+        </div>
+        <div class="tm-box">
+          <fieldset class="pick" id="taxs"><legend>Show first</legend>
+            <label><input type="radio" name="taxsort" value="price" checked><span>Cheapest</span></label>
+            <label><input type="radio" name="taxsort" value="rate"><span>Top rated</span></label>
+            <label><input type="radio" name="taxsort" value="days"><span>Fastest</span></label>
+          </fieldset>
+          <ul class="tm-list" id="taxl"></ul>
+          <p class="tm-got" id="taxg" aria-live="polite">Choose the quote you like best.</p>
+          <p class="hint">Made-up agents and prices.</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -573,6 +692,92 @@ function go(i) {
 drive.addEventListener('input', () => go(+drive.value));
 $('#next').onclick = () => go(+drive.value === end ? 0 : +drive.value + 1);
 go(0);
+
+/* ---------- Vision test: six letters, each smaller. Directions: 0 right, 1 down, 2 left, 3 up ---------- */
+const SIZES = [120, 72, 43, 26, 16, 10], WAYS = ['right', 'down', 'left', 'up'];
+let eye;
+function eyeDraw() {
+  const n = eye.got.length, over = n === SIZES.length, right = eye.got.filter(Boolean).length;
+  $('#eyen').textContent = over ? 'Finished' : `Letter ${n + 1} of ${SIZES.length}`;
+  $('#eyed').innerHTML = SIZES.map((_, i) => `<i class="${i < n ? (eye.got[i] ? 'yes' : 'no') : i === n ? 'now' : ''}"></i>`).join('');
+  $('#eyek').hidden = over; $('#eyea').hidden = !over;
+  $('#eyec').innerHTML = over
+    ? `<div><b>${right} of ${SIZES.length}</b><p>${right === SIZES.length ? 'You got every letter right, even the smallest.' : 'Smaller letters are harder, and your screen and distance change the result.'}</p></div>`
+    : `<svg width="${SIZES[n]}" height="${SIZES[n]}" viewBox="0 0 5 5" role="img" aria-label="A letter E, turned to one side"><path transform="rotate(${eye.way * 90} 2.5 2.5)" d="M0 0h5v1H1v1h4v1H1v1h4v1H0z"/></svg>`;
+}
+function eyeNext() { let w; do w = Math.floor(Math.random() * 4); while (w === eye.way); eye.way = w; eyeDraw(); }
+function eyeStart() { eye = { got: [], way: -1 }; $('#eyet').textContent = ''; eyeNext(); }
+function eyeSay(d) {
+  if (eye.got.length === SIZES.length) return;
+  const ok = d === eye.way;
+  eye.got.push(ok);
+  $('#eyet').textContent = ok ? 'Correct.' : `Not quite. It pointed ${WAYS[eye.way]}.`;
+  if (eye.got.length === SIZES.length) { const held = $('#eyek').contains(document.activeElement); eyeDraw(); if (held) $('#eyea').focus({ preventScroll: true }); }
+  else eyeNext();
+}
+$('#eyek').addEventListener('click', e => { const b = e.target.closest('button'); if (b) eyeSay(+b.dataset.d); });
+$('#eyek').addEventListener('keydown', e => {
+  const d = ['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'].indexOf(e.key);
+  if (d >= 0) { e.preventDefault(); if (!e.repeat) eyeSay(d); }
+});
+$('#eyea').addEventListener('click', () => { eyeStart(); $('#eyek button').focus({ preventScroll: true }); });
+eyeStart();
+
+/* ---------- Housing society: the guard asks, the resident answers ---------- */
+const GUESTS = [['Courier', 'Parcel for flat 204'], ['Meera', 'Guest of flat 501'], ['Plumber', 'Repair at flat 112'], ['Grocery rider', 'Order for flat 307']];
+const gate = { at: 0, step: 'log', ok: false, log: [] };
+function gateDraw() {
+  const [who, why] = GUESTS[gate.at % GUESTS.length];
+  const [role, big, line, btns] = {
+    log: ['Guard’s phone', `${who === 'Meera' ? who : 'The ' + who.toLowerCase()} is at the gate`, why, [['Ask the resident', 'ask', 1]]],
+    ask: ['Resident’s phone', `Let ${who === 'Meera' ? who : 'the ' + who.toLowerCase()} in?`, why, [['Refuse', 'no'], ['Approve', 'yes', 1]]],
+    done: ['Guard’s phone', gate.ok ? 'Approved. Open the gate.' : 'Refused. Don’t let them in.', `${who}, ${why[0].toLowerCase()}${why.slice(1)}`, [['Next visitor', 'next', 1]]]
+  }[gate.step];
+  $('#gate').innerHTML = `<p class="tm-who">${role}</p><p class="tm-big">${big}</p><p>${line}</p>`;
+  $('#gateb').innerHTML = btns.map(([n, a, m]) => `<button type="button" data-a="${a}"${m ? ' class="tm-main"' : ''}>${n}</button>`).join('');
+  $('#gatel').innerHTML = gate.log.slice(0, 2).map(([w, r, ok]) => `<li><span>${w}<small>${r}</small></span><b>${ok ? 'Let in' : 'Refused'}</b></li>`).join('') || '<li><span>No visitors logged yet</span></li>';
+}
+$('#gateb').addEventListener('click', e => {
+  const a = e.target.dataset.a; if (!a) return;
+  if (a === 'ask') gate.step = 'ask';
+  else if (a === 'next') { gate.at++; gate.step = 'log'; }
+  else { gate.ok = a === 'yes'; gate.log.unshift([...GUESTS[gate.at % GUESTS.length], gate.ok]); gate.step = 'done'; }
+  gateDraw(); $('#gateb .tm-main').focus({ preventScroll: true });
+});
+gateDraw();
+
+/* ---------- Property search: read a sentence with simple rules ---------- */
+const HOMES = [[2, 'Pune', 'Kothrud', 'rent', 24000], [2, 'Pune', 'Baner', 'rent', 29000], [1, 'Pune', 'Wakad', 'rent', 16000], [3, 'Pune', 'Aundh', 'buy', 14000000], [1, 'Mumbai', 'Thane', 'rent', 27000], [2, 'Mumbai', 'Powai', 'rent', 58000], [1, 'Mumbai', 'Andheri', 'rent', 42000], [2, 'Mumbai', 'Mulund', 'buy', 17500000], [2, 'Bengaluru', 'Whitefield', 'rent', 34000], [3, 'Bengaluru', 'Hebbal', 'buy', 13500000], [2, 'Ahmedabad', 'Bopal', 'rent', 18000], [3, 'Ahmedabad', 'Satellite', 'buy', 9500000]];
+const rupees = n => n >= 1e7 ? `₹${+(n / 1e7).toFixed(2)} crore` : n >= 1e5 ? `₹${+(n / 1e5).toFixed(1)} lakh` : '₹' + n.toLocaleString('en-IN');
+function readAsk(s) {
+  s = s.toLowerCase().replace(/,/g, '').replace(/bangalore/g, 'bengaluru');
+  const bhk = s.match(/(\d)\s*-?\s*(?:bhk|bed)/), rest = s.replace(/\d\s*-?\s*(?:bhk|bed\w*)/, ' ');
+  const m = rest.match(/(\d+(?:\.\d+)?)\s*(crores?|cr|lakhs?|lacs?|k|thousand)?\b/);
+  const u = m && m[2] ? (m[2][0] === 'c' ? 1e7 : m[2][0] === 'l' ? 1e5 : 1e3) : 1, max = m ? m[1] * u : 0;
+  const deal = /\b(buy|sale|purchase)\b/.test(s) ? 'buy' : /\brent/.test(s) ? 'rent' : max >= 1e6 ? 'buy' : max >= 1e3 ? 'rent' : '';
+  return { bhk: bhk ? +bhk[1] : 0, city: ['Pune', 'Mumbai', 'Bengaluru', 'Ahmedabad'].find(c => s.includes(c.toLowerCase())) || '', max: max >= 1e3 ? max : 0, deal };
+}
+function homes() {
+  const text = $('#homeq').value, q = readAsk(text), other = !q.city && /\b(?:in|at|near)\s+[a-z]{3,}/i.test(text);
+  const any = q.bhk || q.city || q.max || q.deal;
+  const said = `${q.bhk ? q.bhk + ' BHK homes' : 'homes'}${q.deal ? (q.deal === 'buy' ? ' to buy' : ' to rent') : ''}${q.city ? ' in ' + q.city : ''}${q.max ? `, up to ${rupees(q.max)}` : ''}`;
+  const hits = HOMES.filter(h => (!q.bhk || h[0] === q.bhk) && (!q.city || h[1] === q.city) && (!q.deal || h[3] === q.deal) && (!q.max || h[4] <= q.max)).sort((a, b) => a[4] - b[4]);
+  $('#homeg').textContent = other ? 'This sample only has Pune, Mumbai, Bengaluru and Ahmedabad.' : !any ? 'Tell me a city, a size or a budget.' : hits.length ? said[0].toUpperCase() + said.slice(1) : `No ${said}. Try a bigger budget or another city.`;
+  $('#homel').innerHTML = any && !other ? hits.slice(0, 3).map(h => `<li><span>${h[0]} BHK<small>${h[2]}, ${h[1]}</small></span><b>${rupees(h[4])}${h[3] === 'rent' ? ' a month' : ''}</b></li>`).join('') : '';
+}
+$('#homef').addEventListener('submit', e => { e.preventDefault(); homes(); });
+$('#homet').addEventListener('click', e => { if (e.target.tagName === 'BUTTON') { $('#homeq').value = e.target.textContent; homes(); } });
+homes();
+
+/* ---------- Tax quotes: sort and choose ---------- */
+const QUOTES = [{ n: 'Agent A', price: 140, rate: 4.9, days: 3 }, { n: 'Agent B', price: 95, rate: 4.4, days: 5 }, { n: 'Agent C', price: 180, rate: 4.7, days: 1 }];
+function quotes() {
+  const k = document.querySelector('#taxs input:checked').value;
+  $('#taxl').innerHTML = [...QUOTES].sort((a, b) => k === 'rate' ? b.rate - a.rate : a[k] - b[k]).map(q => `<li><span>${q.n}, $${q.price}<small>Rated ${q.rate}, ready in ${q.days} ${q.days === 1 ? 'day' : 'days'}</small></span><button type="button" data-n="${q.n}" aria-label="Choose ${q.n}">Choose</button></li>`).join('');
+}
+$('#taxs').addEventListener('input', quotes);
+$('#taxl').addEventListener('click', e => { const q = QUOTES.find(x => x.n === e.target.dataset.n); if (q) $('#taxg').textContent = `You chose ${q.n} for $${q.price}.`; });
+quotes();
 
 /* ---------- Freight rates: a linear model, trained here on made-up shipments ---------- */
 const ROUTES = [['Mumbai to Dubai', 2200], ['Mumbai to Singapore', 4500], ['Mumbai to Shanghai', 8500], ['Mumbai to Rotterdam', 11700]];
